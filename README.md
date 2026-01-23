@@ -36,7 +36,8 @@ bash
 Copy code
 cd virtual-private-cloud
 npm install
-also install: npm install express mongoose cookie-parser ejs dotenv express-validator bcrypt jsonwebtoken aws-sdk multer
+
+-  also install: npm install express mongoose cookie-parser ejs dotenv express-validator bcrypt jsonwebtoken aws-sdk multer
 
 3. Create .env file
 Create a file named .env in the project root and add the following:

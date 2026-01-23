@@ -3,6 +3,16 @@
 A backend API project built using Node.js, Express, MongoDB, and AWS S3.  
 This project demonstrates basic backend development skills and cloud storage integration.
 
+# Virtual Private Cloud - Todo App
+
+A full-stack Todo application deployed on **AWS EC2** with **Node.js**, **Express**, **MongoDB**, **Docker**, and **AWS S3** for file storage.  
+
+---
+
+##  Live Demo
+[Click here to view the live app](http://18.196.32.141:3000/home)
+
+
  Tech Stack
 
 - Node.js
@@ -44,16 +54,22 @@ Create a file named .env in the project root and add the following:
 
 ini
 Copy code
+MONGO_URI=mongodb://mongo:27017/project1
 PORT=3000
-MONGODB_URI=YOUR_MONGODB_URI
-AWS_ACCESS_KEY_ID=YOUR_AWS_ACCESS_KEY
-AWS_SECRET_ACCESS_KEY=YOUR_AWS_SECRET_KEY
-AWS_REGION=YOUR_AWS_REGION
-AWS_BUCKET_NAME=YOUR_S3_BUCKET_NAME
+JWT_SECRET=your_secret
+AWS_ACCESS_KEY=YOUR_ACCESS_KEY
+AWS_SECRET_KEY=YOUR_SECRET_KEY
+AWS_BUCKET_NAME=your_bucket
+AWS_REGION=your_region
 4. Start the server
 bash
 Copy code
 npm start
+
+docker network create todo-net
+docker run -d --name mongo --network todo-net -p 27017:27017 mongo:6
+docker run -d --name todo-app --network todo-net -p 3000:3000 --env-file .env todo-app
+
         -  API Endpoints (Example)
 You can use Postman to test these endpoints:
 
@@ -81,6 +97,11 @@ Add API documentation using Swagger
 Add unit testing using Jest
 
 Deploy on AWS or Heroku
+
+Architecture:
+Browser → EC2 → Docker (Node) → Docker Network → Mongo
+
+
 
 📄 License
 This project is open source and free to use.

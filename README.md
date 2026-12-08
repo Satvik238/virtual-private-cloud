@@ -86,8 +86,7 @@ bash
 Copy code
 DELETE /files/:id
 
-
-✅ Future Improvements
+ Future Improvements
 Add JWT Authentication for secure access
 
 Add file download endpoint
